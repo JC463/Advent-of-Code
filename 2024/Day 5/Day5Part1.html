@@ -1,0 +1,68 @@
+<html>
+Input: <input type="text" id="input"><br><br>
+Rules: <input id="file" type="file" name="file"><br><br>
+<script>
+    document.getElementById("file").onchange = function() {
+        var file = this.files[0];
+
+        var reader = new FileReader()
+        reader.onload = function(progressEvent) {
+            const text = this.result;
+
+            var lines = text.split('\n')
+            var rules = []
+            var input = document.getElementById("input").value
+            var inputByLine = input.split(' ')
+            var finalInput = []
+            
+            for(var a = 0; a<inputByLine.length;a++){
+                var temp1 = inputByLine[a]
+                temp1 = temp1.split(',')
+                for(var b=0;b<temp1.length;b++){
+                    temp1[b] = Number(temp1[b])
+                }
+                finalInput.push(temp1)
+            }
+
+
+
+            for (var line = 0; line < lines.length; line++) {
+                var temp2 = lines[line].split('|')
+                temp2[0] = Number(temp2[0])
+                temp2[1] = Number(temp2[1])
+                rules.push(temp2)
+            }
+            
+            console.log(rules)
+            console.log(finalInput)
+            
+            var valid = true
+            var total = 0
+            for(var c=0;c<finalInput.length;c++){
+                var tempLine = finalInput[c]
+                valid = true
+                for(var d=0;d<rules.length;d++){
+                    var tempRule = rules[d]
+                    var index1 = tempLine.indexOf(tempRule[0])
+                    var index2 = tempLine.indexOf(tempRule[1])
+                    if(index1!=-1 && index2!=-1){
+                        if(index1>index2){
+                            valid = false
+                        }
+                    }
+                }
+                
+                if(valid==true){
+                    var middleNum = (tempLine.length - 1)/2
+                    console.log(tempLine[middleNum])
+                    total+=tempLine[middleNum]
+                }
+            }
+            console.log(total)
+        }
+        reader.readAsText(file)
+    }
+
+</script>
+
+</html>

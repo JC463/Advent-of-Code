@@ -1,0 +1,88 @@
+<html>
+<input id="file" type="file" name="file"><br><br>
+<p id="output"></p>
+<script>
+    const output = document.getElementById('output')
+    document.getElementById('file').onchange = function() {
+        var file = this.files[0];
+
+        var reader = new FileReader()
+        reader.onload = function(progressEvent) {
+            const text = this.result;
+            output.innerText = text
+
+            // By lines
+            var items = []
+            var lines = text.split('\n')
+            var total = 0
+            var xPos = 0
+            var yPos = 0
+            var nsqX = 0
+            var nsqY = 0
+            var startD = 1
+            /*up = 1
+            right = 2
+            down = 3
+            left = 4
+            */
+            
+            
+            for (var line = 0; line < lines.length; line++) {
+                var numline = lines[line].split("")
+                numline.pop()
+                console.log(numline)
+                items.push(numline)
+                //console.log(items)
+            }
+            console.log(items)
+            for (var lns = 0; lns < 130 ; lns++) {
+                for (var clms = 0; clms < 130; clms++) {
+                    if (items[lns][clms] == "<" ||items[lns][clms] == ">" || items[lns][clms] == "^"||items[lns][clms] == "v") {
+                        xPos = clms
+                        yPos = lns
+                        console.log(items[yPos][xPos])
+                    }
+                }
+            }
+            while(xPos>0 && xPos<129 && yPos>0 && yPos<129){
+                if(startD==1){
+                    nsqX = xPos
+                    nsqY = yPos - 1
+                } else if(startD==2){
+                    nsqX = xPos + 1
+                    nsqY = yPos
+                }else if(startD==3){
+                    nsqX = xPos
+                    nsqY = yPos + 1
+                }else if(startD==4){
+                    nsqX = xPos - 1
+                    nsqY = yPos
+                }
+                
+                if(items[nsqY][nsqX]=="#"){
+                    if(startD==4){
+                        startD = 1
+                    } else {
+                        startD += 1
+                    }
+                } else if(items[nsqY][nsqX]=="Y"){
+                    xPos = nsqX
+                    yPos = nsqY
+                    console.log("Already done")
+                } else {
+                    items[yPos][xPos] = "Y"
+                    xPos = nsqX
+                    yPos = nsqY
+                    total += 1
+                }
+                console.log("xPos: " + xPos + ", yPos: " + yPos)
+                console.log(total)
+            }
+            console.log(items)
+            console.log(total)
+        }
+        reader.readAsText(file)
+    }
+    
+    </script>
+</html>

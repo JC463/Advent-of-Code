@@ -1,0 +1,169 @@
+<html>
+<input id="file" type="file" name="file"><br><br>
+<p id="output"></p>
+<script>
+    const output = document.getElementById('output')
+    document.getElementById('file').onchange = function() {
+        var file = this.files[0];
+
+        var reader = new FileReader()
+        reader.onload = function(progressEvent) {
+            const text = this.result;
+            output.innerText = text
+
+            // By lines
+            var items = []
+            var lines = text.split('\n')
+            var total = 0
+            for (var line = 0; line < lines.length; line++) {
+                var numline = lines[line].split("")
+                //console.log(numline)
+                items.push(numline)
+                //console.log(items)
+            }
+            console.log(items)
+            for (var lns = 0; lns < 140; lns++) {
+                for (var clms = 0; clms < 140; clms++) {
+                    if (items[lns][clms] == "X") {
+                        total += test(items, lns, clms)
+                    }
+                }
+            }
+            console.log(items)
+            console.log(items[2][3])
+            console.log(total)
+        }
+        reader.readAsText(file)
+    }
+
+    function test(itemList, line, column) {
+        var totalFound = 0
+        if (line < 3) {
+            //not up variations
+            if (column < 3) {
+                //not left variations
+                totalFound += testdown(itemList, line, column)
+                totalFound += testright(itemList, line, column)
+                totalFound += testdownright(itemList, line, column)
+            } else if (column > 136) {
+                //not right variations
+                totalFound += testdown(itemList, line, column)
+                totalFound += testleft(itemList, line, column)
+                totalFound += testdownleft(itemList, line, column)
+            } else {
+                //all
+                totalFound += testdown(itemList, line, column)
+                totalFound += testleft(itemList, line, column)
+                totalFound += testdownleft(itemList, line, column)
+                totalFound += testright(itemList, line, column)
+                totalFound += testdownright(itemList, line, column)
+            }
+        } else if (line > 136) {
+            //not down variations
+            if (column < 3) {
+                //not left variations
+                totalFound += testup(itemList, line, column)
+                totalFound += testupright(itemList, line, column)
+                totalFound += testright(itemList, line, column)
+            } else if (column > 137) {
+                //not right variations
+                totalFound += testup(itemList, line, column)
+                totalFound += testleft(itemList, line, column)
+                totalFound += testupleft(itemList, line, column)
+            } else {
+                //all
+                totalFound += testup(itemList, line, column)
+                totalFound += testleft(itemList, line, column)
+                totalFound += testupleft(itemList, line, column)
+                totalFound += testupright(itemList, line, column)
+                totalFound += testright(itemList, line, column)
+            }
+        } else {
+            //all lines
+            totalFound += testup(itemList, line, column)
+            totalFound += testleft(itemList, line, column)
+            totalFound += testupleft(itemList, line, column)
+            totalFound += testupright(itemList, line, column)
+            totalFound += testright(itemList, line, column)
+            totalFound += testdown(itemList, line, column)
+            totalFound += testdownleft(itemList, line, column)
+            totalFound += testdownright(itemList, line, column)
+        }
+        return totalFound
+    }
+
+    function testup(itemList, line, columns) {
+        if (itemList[line - 1][columns] == "M" && itemList[line - 2][columns] == "A" && itemList[line - 3][columns] == "S") {
+            console.log("Line: " + line + "Column: " + columns)
+            return 1
+        } else {
+            return 0
+        }
+    }
+
+    function testleft(itemList, line, columns) {
+        if (itemList[line][columns - 1] == "M" && itemList[line][columns - 2] == "A" && itemList[line][columns - 3] == "S") {
+            console.log("Line: " + line + "Column: " + columns)
+            return 1
+        } else {
+            return 0
+        }
+    }
+
+    function testupleft(itemList, line, columns) {
+        if (itemList[line - 1][columns - 1] == "M" && itemList[line - 2][columns - 2] == "A" && itemList[line - 3][columns - 3] == "S") {
+            console.log("Line: " + line + "Column: " + columns)
+            return 1
+        } else {
+            return 0
+        }
+    }
+
+    function testright(itemList, line, columns) {
+        if (itemList[line][columns + 1] == "M" && itemList[line][columns + 2] == "A" && itemList[line][columns + 3] == "S") {
+            console.log("Line: " + line + "Column: " + columns)
+            return 1
+        } else {
+            return 0
+        }
+    }
+
+    function testupright(itemList, line, columns) {
+        if (itemList[line - 1][columns + 1] == "M" && itemList[line - 2][columns + 2] == "A" && itemList[line - 3][columns + 3] == "S") {
+            console.log("Line: " + line + "Column: " + columns)
+            return 1
+        } else {
+            return 0
+        }
+    }
+
+    function testdown(itemList, line, columns) {
+        if (itemList[line + 1][columns] == "M" && itemList[line + 2][columns] == "A" && itemList[line + 3][columns] == "S") {
+            console.log("Line: " + line + "Column: " + columns)
+            return 1
+        } else {
+            return 0
+        }
+    }
+
+    function testdownleft(itemList, line, columns) {
+        if (itemList[line + 1][columns-1] == "M" && itemList[line + 2][columns-2] == "A" && itemList[line + 3][columns-3] == "S") {
+            console.log("Line: " + line + "Column: " + columns)
+            return 1
+        } else {
+            return 0
+        }
+    }
+
+    function testdownright(itemList, line, columns) {
+        if (itemList[line + 1][columns + 1] == "M" && itemList[line + 2][columns + 2] == "A" && itemList[line + 3][columns + 3] == "S") {
+            console.log("Line: " + line + "Column: " + columns)
+            return 1
+        } else {
+            return 0
+        }
+    }
+
+</script>
+
+</html>

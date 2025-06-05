@@ -1,0 +1,51 @@
+<html>
+    <input type="text" id="input">
+    <button id="calc" onclick="calculate()">Calculate</button>
+    <script>
+        function calculate(){
+            var input = document.getElementById("input").value
+            var elements = input.split("")
+            console.log(elements)
+            var file = []
+            
+            //create unsorted file
+            for(var a=0; a<elements.length; a++){
+                if(a%2 == 0 || a == 0){
+                    //even
+                    for(var b=1; b<=elements[a];b++){
+                        file.push(a/2)
+                    }
+                } else {
+                    //odd
+                    for(var c=1; c<=elements[a];c++){
+                        file.push(".")
+                    }
+                }
+            }
+            console.log(file)
+            
+            //sort file
+            for(var d=0; d<file.length; d++){
+                if(file[d]=='.'){
+                    for(var e=file.length-1; e>d; e--){
+                        if(file[e]!='.'){
+                            //swap
+                            console.log("Swap")
+                            file[d] = file[e]
+                            file[e] = "."
+                            e = -1
+                        }
+                    }
+                }
+            }
+            console.log(file)
+            
+            //find total
+            var total = 0
+            for(var f=0;f<=49709;f++){
+                total += f*file[f]
+            }
+            console.log(total)
+        }
+    </script>
+</html>
